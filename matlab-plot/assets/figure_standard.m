@@ -1,0 +1,94 @@
+function fig = figure_standard(mode)
+% 统一科研绘图格式
+% mode = 0：普通分析图
+% mode = 1：论文单图
+% mode = 2：论文双图
+% mode = 3：PPT单图
+% mode = 4：PPT双图
+%
+% 本函数只创建并显示图窗，不自动保存图片或写入文件。
+
+if nargin < 1
+    mode = 0;
+end
+
+switch mode
+    case 0
+        W = 12;
+        H = 7.5;
+        FS = 12;
+        LS = 12;
+        LW = 1.5;
+        AW = 0.75;
+
+    case 1
+        W = 12;
+        H = 7.5;
+        FS = 10.5;
+        LS = 10.5;
+        LW = 1.5;
+        AW = 0.75;
+
+    case 2
+        W = 7.5;
+        H = 5.5;
+        FS = 10.5;
+        LS = 9;
+        LW = 1.2;
+        AW = 0.75;
+
+    case 3
+        W = 22;
+        H = 12;
+        FS = 18;
+        LS = 18;
+        LW = 2;
+        AW = 1;
+
+    case 4
+        W = 14.5;
+        H = 10;
+        FS = 18;
+        LS = 16;
+        LW = 2;
+        AW = 1;
+
+    otherwise
+        error('绘图模式必须为0至4。');
+end
+
+% 创建白色背景图窗，尺寸单位为厘米
+fig = figure('Units', 'centimeters', ...
+    'Position', [5, 5, W, H], ...
+    'Color', 'w');
+
+% 设置坐标轴默认格式
+set(fig, ...
+    'DefaultAxesFontName', 'Times New Roman', ...
+    'DefaultAxesFontSize', FS, ...
+    'DefaultAxesFontWeight', 'normal', ...
+    'DefaultAxesLineWidth', AW, ...
+    'DefaultAxesTickDir', 'in', ...
+    'DefaultAxesBox', 'on', ...
+    'DefaultAxesXGrid', 'off', ...
+    'DefaultAxesYGrid', 'off', ...
+    'DefaultAxesColorOrder', [ ...
+        0, 114, 189; ...
+        217, 83, 25; ...
+        237, 177, 32; ...
+        126, 47, 142; ...
+        119, 172, 48; ...
+        0, 0, 0] / 255);
+
+% 设置曲线默认线宽
+set(fig, 'DefaultLineLineWidth', LW);
+
+% 设置文字和图例默认格式
+set(fig, ...
+    'DefaultTextFontName', 'SimSun', ...
+    'DefaultTextFontSize', FS, ...
+    'DefaultLegendFontName', 'Times New Roman', ...
+    'DefaultLegendFontSize', LS, ...
+    'DefaultLegendBox', 'off');
+
+end
