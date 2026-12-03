@@ -110,3 +110,8 @@ ylabel('\\fontname{SimSun}幅值');
 - [ ] 曲线颜色和线型容易区分。
 - [ ] Word 缩放后文字仍清晰。
 - [ ] 未自动保存图片或生成报告。
+
+
+## 10. 上下排列的多坐标系
+
+论文中上下排列 1、2、3 个坐标系时，分别使用 PaperStack1、PaperStack2、PaperStack3。尺寸、坐标轴 Position 和排版规则见 [subplot-standard.md](subplot-standard.md)。推荐调用 `assets/subplot_standard.m` 创建坐标系。
