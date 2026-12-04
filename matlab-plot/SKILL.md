@@ -9,6 +9,8 @@ description: MATLAB 科研绘图规范。用于时域波形图、频谱图、FFT
 
 ## 一、现有绘图格式总览
 
+表中曲线线宽为未指定图形类型时的后备值；PSD、ASD、时域信号及 Bode 图统一使用 1 pt。
+
 ### 1. 单坐标系图片格式
 
 | 模式 | 典型用途 | 图片尺寸（宽×高，cm） | 字号（pt） | 曲线线宽（pt） |
@@ -42,6 +44,19 @@ description: MATLAB 科研绘图规范。用于时域波形图、频谱图、FFT
 
 其中 Position 是相对于整个 Figure 的归一化位置，不是厘米。Left 和 Width 在各坐标系中保持一致，保证纵向排列的绘图区左右对齐。
 
+## 图形类型专用规范（优先于布局默认线宽和网格）
+
+| 类型 | 曲线线宽 (pt) | 主网格 | 次网格 | 坐标尺度 |
+|---|---:|---|---|---|
+| PSD | 1 | 开 | 开 | 正频率、正线性密度优先 log-log；dB 密度用线性纵轴 |
+| ASD | 1 | 开 | 开 | 正频率、正线性密度优先 log-log |
+| 时域信号 | 1 | 开 | 关 | 双线性 |
+| Bode 幅频/相频 | 1 | 开 | 开 | 对数频率，线性 dB/角度纵轴 |
+
+所有 Figure 必须设置有意义的 Name，NumberTitle=off；所有坐标轴不得使用 title，整图不得使用 sgtitle。论文图题由 Word 管理。中文宋体，英文和数字 Times New Roman。布局尺寸、字号和坐标轴线宽保持原规范；上表曲线线宽覆盖所有用途的布局默认值。其他图形仍按原布局默认值，除非用户指定。
+
+绘图结束后，对目标坐标轴调用 `plot_style(ax, 'psd')`、`plot_style(ax, 'asd')`、`plot_style(ax, 'time')` 或 `plot_style(ax, 'bode')`。函数只设置样式，不改变数据、坐标尺度或单位。应显式指定坐标轴句柄，避免 grid minor 的切换行为。详细规则见 [references/plot-type-standard.md](references/plot-type-standard.md)。
+
 ## 二、使用流程
 
 1. 判断用途和结构：普通分析、论文单图、论文双图、PPT 单图、PPT 双图，或论文上下排列 1/2/3 个坐标系。
@@ -65,10 +80,10 @@ description: MATLAB 科研绘图规范。用于时域波形图、频谱图、FFT
 - 中文字体：宋体（Windows 字体名通常为 `SimSun`）。
 - 英文、数字和物理单位：Times New Roman。
 - 注释全部使用中文。
-- 图题、坐标轴标签、图例等中文内容使用中文。
+- 图窗名称、坐标轴标签、图例等中文内容使用中文。
 - 中英文混排时，可使用 MATLAB TeX 解释器显式切换字体，例如：
-  `xlabel('\\fontname{SimSun}时间 \\fontname{Times New Roman}(s)')`。
-- 论文图默认不在图内添加标题，图题由 Word 文档统一添加。
+  `xlabel('\fontname{SimSun}时间 \fontname{Times New Roman}(s)')`。
+- 所有图均不使用 title 或 sgtitle；图窗通过 Name 命名，论文图题由 Word 添加。
 
 ## 五、文件与输出约束
 
