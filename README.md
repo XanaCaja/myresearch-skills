@@ -6,6 +6,7 @@
 
 | Skill | 状态 | 用途 |
 |---|---|---|
+| [convert-wdf-csv](convert-wdf-csv/SKILL.md) | 已建立 | 横河 DL350 WDF 转 CSV，剔除含无效值的整行 |
 | [matlab-plot](matlab-plot/SKILL.md) | 已建立 | MATLAB 科研绘图规范 |
 | [matlab-coding](matlab-coding/SKILL.md) | 占位 | 后续补充 MATLAB 编程规范 |
 | [thesis-writing](thesis-writing/SKILL.md) | 占位 | 后续补充硕士学位论文写作规范 |
