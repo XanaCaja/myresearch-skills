@@ -1,24 +1,30 @@
-function plot_style(ax, plotType)
-% 在绘图结束后设置指定图形类型的网格与线宽
-% ax为坐标轴句柄，plotType为psd、asd、time或bode
-% 不改变数据、坐标尺度、单位或图窗尺寸
+function plot_style(ax, plotType, useMinor)
+% 绘图完成后设置曲线线宽及主次网格开关
+% 网格外观采用MATLAB默认值
+% FFT和相干函数可通过第三个参数开启次网格
+
+if nargin < 3
+    useMinor = false;
+end
 
 switch lower(char(plotType))
     case {'psd', 'asd', 'bode'}
         minor = 'on';
-    case 'time'
+    case {'time', 'identification', 'residual', 'step'}
         minor = 'off';
+    case {'fft', 'coherence'}
+        if useMinor
+            minor = 'on';
+        else
+            minor = 'off';
+        end
     otherwise
-        error('图形类型必须为psd、asd、time或bode。');
+        error('不支持的图形类型。');
 end
 
 for i = 1:numel(ax)
     set(ax(i), 'XGrid', 'on', 'YGrid', 'on', ...
-        'XMinorGrid', minor, 'YMinorGrid', minor, ...
-        'GridLineStyle', '-', 'MinorGridLineStyle', ':', ...
-        'GridAlpha', 0.15, 'MinorGridAlpha', 0.10, ...
-        'Layer', 'bottom', 'Color', 'w');
+        'XMinorGrid', minor, 'YMinorGrid', minor);
     set(findobj(ax(i), 'Type', 'line'), 'LineWidth', 1);
-    ax(i).Title.String = '';
 end
 end
