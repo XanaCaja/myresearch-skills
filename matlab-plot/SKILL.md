@@ -5,7 +5,18 @@ description: MATLAB 科研绘图规范。用于时域波形图、频谱图、FFT
 
 # MATLAB 科研绘图规范
 
-执行 MATLAB 绘图任务时，必须遵循本技能中的规范。详细参数见 [references/figure-standard.md](references/figure-standard.md) 和 [references/subplot-standard.md](references/subplot-standard.md)。通用绘图函数见 `assets/figure_standard.m`；论文上下排列多坐标系布局函数见 `assets/subplot_standard.m`。
+执行 MATLAB 绘图任务时，必须遵循本技能中的规范。详细参数见 [references/figure-standard.md](references/figure-standard.md) 和 [references/subplot-standard.md](references/subplot-standard.md)。通用绘图函数见 `assets/figure_standard.m`；论文上下排列多坐标系布局函数见 `assets/subplot_standard.m`；绘图完成后调用 `assets/compact_axes_layout.m` 紧凑调整坐标轴位置。
+
+## 绘图区占比与紧凑布局（全局强制原则）
+
+所有图形均应在不裁切、不重叠且保留必要文字边距的前提下，尽可能扩大实际绘图区，减少 Figure 外围和坐标系之间的无效留白。该原则适用于单坐标系、论文并排双图、subplot 及其他多坐标轴布局。
+
+- 单坐标系：尽量减小四周空白；为刻度文字、轴标签、图例、文本标注及色条保留足够空间。
+- 多坐标系：所有坐标轴的绘图区左边界和右边界必须严格对齐；在此约束下尽可能扩大共同绘图区宽度。
+- 上下排列时，尽量缩小坐标系之间的垂直间距，但不得使相邻刻度文字、轴标签或图例重叠。
+- 根据坐标系数量合理分配垂直绘图区高度；不得为了占满 Figure 而压缩文字或改变规定字号。
+- 不将 MATLAB `subplot` 的默认间距作为最终排版；创建并完成标签、刻度和图例设置后，应执行紧凑布局调整。
+- 布局完成后检查四周文字是否完整显示，以及所有坐标轴是否对齐。长标签、较大的刻度值或图例需要更多空间时，以不裁切和不重叠为优先。
 
 ## 一、现有绘图格式总览
 
@@ -76,7 +87,7 @@ description: MATLAB 科研绘图规范。用于时域波形图、频谱图、FFT
 3. 论文上下排列 1/2/3 个坐标系时，优先调用 `assets/subplot_standard.m`，例如 `[fig, ax] = subplot_standard(2)`。
 4. 按照图形含义在各坐标系中绘制数据；需要共用横坐标时使用 `linkaxes(ax, 'x')`，并明确设置相同的横坐标范围。
 5. 多坐标系图通常只在最下方坐标系显示横坐标标签；上方坐标系可隐藏横坐标刻度文字，但不要隐藏刻度线。
-6. 完成后检查图片尺寸、坐标轴位置、上下间距、字体、字号、线宽、标签和曲线配色。
+6. 完成所有绘图、轴标签、刻度和图例后，调用 `compact_axes_layout(ax)`；单坐标系可调用 `compact_axes_layout(gca)`。随后检查坐标轴对齐、绘图区占比、上下间距、文字完整性和曲线配色。
 
 ## 三、默认模式
 
