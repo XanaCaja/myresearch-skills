@@ -13,7 +13,7 @@
 
 ## 2. 整体图片尺寸和字体
 
-尺寸单位为 cm，字号和线宽单位为 pt。
+尺寸单位为 cm，字号和线宽单位为 pt。表中曲线线宽为后备值；PSD、ASD、时域图和 Bode 图使用 1 pt。
 
 | 模式 | 坐标系数量 | 图片宽度 | 图片高度 | 刻度字号 | 标签字号 | 图例字号 | 曲线线宽 | 坐标轴线宽 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -61,10 +61,10 @@
 - 中文使用宋体（SimSun）。
 - 英文、数字、变量名和单位使用 Times New Roman。
 - 刻度字号 10.5 pt，坐标轴标签字号 10.5 pt。
-- 曲线线宽 1.5 pt，坐标轴线宽 0.75 pt。
+- 后备曲线线宽 1.5 pt，指定类型按图形类型规范使用 1 pt；坐标轴线宽 0.75 pt。
 - 白色背景，坐标轴 Box on，刻度朝内。
-- 网格默认关闭。频率响应、Bode 图等需要辅助读数时，可开启浅色主网格；避免过密次网格。
-- 论文图不设置图内总标题，由 Word 添加图题。
+- 未指定类型时网格默认关闭；PSD、ASD、Bode 开启主次网格，时域图仅开启主网格。
+- 所有图禁止 title 和 sgtitle；Figure 使用 Name 命名，论文图题由 Word 添加。
 - 多个坐标系之间无需重复添加图例；图例应放在对应坐标系中不遮挡曲线的位置。
 
 ## 6. MATLAB 使用方法
@@ -73,16 +73,16 @@
 
 ```matlab
 % 创建两个上下排列的坐标系
-[fig, ax] = subplot_standard(2);
+[fig, ax] = subplot_standard(2, 'Bode图');
 
 % 上方坐标系绘制幅频响应
-semilogx(ax(1), f, mag_db, 'LineWidth', 1.5);
-ylabel(ax(1), '\\fontname{SimSun}幅值 \\fontname{Times New Roman}(dB)');
+semilogx(ax(1), f, mag_db, 'LineWidth', 1);
+ylabel(ax(1), '\fontname{SimSun}幅值 \fontname{Times New Roman}(dB)');
 
 % 下方坐标系绘制相频响应
-semilogx(ax(2), f, phase_deg, 'LineWidth', 1.5);
-ylabel(ax(2), '\\fontname{SimSun}相位 \\fontname{Times New Roman}(deg)');
-xlabel(ax(2), '\\fontname{SimSun}频率 \\fontname{Times New Roman}(Hz)');
+semilogx(ax(2), f, phase_deg, 'LineWidth', 1);
+ylabel(ax(2), '\fontname{SimSun}相位 \fontname{Times New Roman}(deg)');
+xlabel(ax(2), '\fontname{SimSun}频率 \fontname{Times New Roman}(Hz)');
 
 % 关联两个坐标系的横坐标范围
 linkaxes(ax, 'x');
@@ -90,6 +90,9 @@ xlim(ax(1), [1, 1000]);
 
 % 上方坐标系隐藏横坐标刻度文字
 set(ax(1), 'XTickLabel', []);
+
+% 应用幅频和相频专用样式
+plot_style(ax, 'bode');
 ```
 
 `subplot_standard(1)`、`subplot_standard(2)`、`subplot_standard(3)` 分别创建 1、2、3 个上下排列的论文坐标系。函数返回的 ax 按从上到下的顺序排列。
