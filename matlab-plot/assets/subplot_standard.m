@@ -1,4 +1,4 @@
-function [fig, ax] = subplot_standard(n)
+function [fig, ax] = subplot_standard(n, figName)
 % 创建论文中上下排列的1、2或3个坐标系
 % n = 1：单坐标系，图片尺寸12 cm × 7.5 cm
 % n = 2：上下两个坐标系，图片尺寸12 cm × 8.5 cm
@@ -8,6 +8,10 @@ function [fig, ax] = subplot_standard(n)
 
 if nargin < 1
     n = 2;
+end
+
+if nargin < 2 || isempty(figName)
+    figName = '论文多坐标系图';
 end
 
 % 根据坐标系数量设置图窗尺寸和坐标轴位置
@@ -41,7 +45,10 @@ end
 % 创建白色背景图窗
 fig = figure('Units', 'centimeters', ...
     'Position', [5, 5, W, H], ...
-    'Color', 'w');
+    'Color', 'w', 'Name', figName, 'NumberTitle', 'off');
+set(fig, 'DefaultAxesLabelFontSizeMultiplier', 1, ...
+    'DefaultLegendFontSize', 9 + 1.5*(n == 1), ...
+    'DefaultLegendBox', 'off');
 
 % 设置统一曲线颜色
 colors = [
@@ -59,7 +66,12 @@ ax = gobjects(n, 1);
 for i = 1:n
     ax(i) = subplot(n, 1, i);
 
+end
+
+% 所有坐标系创建后再统一设置位置，避免 subplot 重叠删除
+for i = 1:n
     set(ax(i), ...
+        'Units', 'normalized', 'Color', 'w', ...
         'Position', pos(i, :), ...
         'FontName', 'Times New Roman', ...
         'FontSize', 10.5, ...
