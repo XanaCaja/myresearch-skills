@@ -17,8 +17,8 @@ shape = '';
 if n == 1 && isappdata(fig, 'PaperAxesShape')
     shape = getappdata(fig, 'PaperAxesShape');
 end
-if strcmp(shape, 'square')
-    pbaspect(ax(1), [1, 1, 1]);
+if strcmp(shape, '5:4')
+    pbaspect(ax(1), [5, 4, 1]);
 end
 
 % 更新刻度和文字尺寸
@@ -56,10 +56,11 @@ if ~isempty(shape)
     fig.Units = oldUnits;
     availableW = plotWidth * figSize(1);
     availableH = plotHeight * figSize(2);
-    if strcmp(shape, 'square')
-        side = min(availableW, availableH);
-        w = side / figSize(1);
-        h = side / figSize(2);
+    if strcmp(shape, '5:4')
+        ratio = 5/4;
+        height = min(availableH, availableW / ratio);
+        w = height * ratio / figSize(1);
+        h = height / figSize(2);
     else
         % 保留横向长方形；有足够空间时不人为限制比例
         w = plotWidth;
@@ -67,8 +68,8 @@ if ~isempty(shape)
     end
     ax(1).Position = [leftMargin + (plotWidth-w)/2, ...
         bottomMargin + (plotHeight-h)/2, w, h];
-    if strcmp(shape, 'square')
-        pbaspect(ax(1), [1, 1, 1]);
+    if strcmp(shape, '5:4')
+        pbaspect(ax(1), [5, 4, 1]);
     else
         pbaspect(ax(1), 'auto');
     end
