@@ -1,4 +1,4 @@
-# MATLAB 论文上下排列多坐标系规范 V2.4
+# MATLAB 论文上下排列多坐标系规范 V2.5
 
 ## 1. 适用范围
 
@@ -20,6 +20,8 @@
 | PaperStack1 | 1 | 12 | 7.5 | 12 | 12 | 12 | 1.5 | 0.75 |
 | PaperStack2 | 2 | 12 | 8.5 | 12 | 12 | 12 | 1.5 | 0.75 |
 | PaperStack3 | 3 | 12 | 10.5 | 12 | 12 | 12 | 1.5 | 0.75 |
+
+PaperStack1 为单坐标系长方形格式；单坐标系正方形为 12×11.5 cm，使用 `subplot_standard(1, '图窗名称', 'square')`，或 `figure_standard(5, '图窗名称')`。具体选型、实际绘图区比例和边距见 [figure-standard.md](figure-standard.md)。若形状不明确，必须先询问用户。
 
 三种模式统一使用 12 cm 图片宽度，以便在 Word 单栏中统一居中排版。坐标系数量增加时主要增加图片高度，不压缩图片宽度。
 
@@ -108,7 +110,7 @@ plot_style(ax, 'bode');
 compact_axes_layout(ax);
 ```
 
-`subplot_standard(1)`、`subplot_standard(2)`、`subplot_standard(3)` 分别创建 1、2、3 个上下排列的论文坐标系。函数返回的 ax 按从上到下的顺序排列。
+`subplot_standard(1)`、`subplot_standard(2)`、`subplot_standard(3)` 分别创建 1（长方形）、2、3 个上下排列的论文坐标系。函数返回的 ax 按从上到下的顺序排列。
 
 ## 7. 检查清单
 
