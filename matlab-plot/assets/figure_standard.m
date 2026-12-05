@@ -2,10 +2,10 @@ function fig = figure_standard(mode, figName)
 % 统一科研绘图格式
 % mode = 0：普通分析图
 % mode = 1：论文单图-长方形
-% mode = 2：论文双图-正方形（默认，每张独立图窗）
+% mode = 2：论文双图-5:4（默认，每张独立图窗）
 % mode = 3：PPT单图
 % mode = 4：PPT双图
-% mode = 5：论文单图-正方形（实际绘图区宽高相等）
+% mode = 5：论文单图-5:4（实际绘图区宽高比固定为5:4）
 % mode = 6：论文双图-长方形（备选，每张独立图窗）
 %
 % 本函数只创建并显示图窗，不自动保存图片或写入文件。
@@ -37,7 +37,7 @@ switch mode
 
     case 2
         W = 7.5;
-        H = 7;
+        H = 6;
         FS = 12;
         LS = 12;
         LW = 1.2;
@@ -61,7 +61,7 @@ switch mode
 
     case 5
         W = 12;
-        H = 11.5;
+        H = 9.5;
         FS = 12;
         LS = 12;
         LW = 1.5;
@@ -90,14 +90,14 @@ if mode == 1
     pos = [0.16, 0.16, 0.80, 0.78];
     setappdata(fig, 'PaperAxesShape', 'rectangle');
 elseif mode == 2
-    pos = [0.22, 0.17, 0.72, 5.4/7];
-    setappdata(fig, 'PaperAxesShape', 'square');
+    pos = [0.22, 0.17, 0.72, 4.32/6];
+    setappdata(fig, 'PaperAxesShape', '5:4');
 elseif mode == 6
     pos = [0.22, 0.22, 0.72, 0.70];
     setappdata(fig, 'PaperAxesShape', 'rectangle');
 elseif mode == 5
-    pos = [0.16, 0.12, 0.80, 9.6/11.5];
-    setappdata(fig, 'PaperAxesShape', 'square');
+    pos = [0.16, 0.12, 0.80, 7.68/9.5];
+    setappdata(fig, 'PaperAxesShape', '5:4');
 end
 
 % 设置坐标轴默认格式
@@ -124,7 +124,7 @@ set(fig, ...
         0, 0, 0] / 255);
 
 if mode == 5 || mode == 2
-    set(fig, 'DefaultAxesPlotBoxAspectRatio', [1, 1, 1]);
+    set(fig, 'DefaultAxesPlotBoxAspectRatio', [5, 4, 1]);
 end
 
 % 设置曲线默认线宽
