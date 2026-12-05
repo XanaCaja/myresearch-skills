@@ -1,9 +1,9 @@
 ---
 name: matlab-plot
-description: MATLAB 科研绘图规范。用于时域波形图、频谱图、FFT 单边幅值谱、功率谱密度图、系统辨识结果图、算法对比图，以及硕士毕业论文和答辩 PPT 中的 MATLAB 绘图任务。用户要求新建、修改、统一或检查 MATLAB 图形格式时使用。
+description: MATLAB 科研绘图规范。用于时域波形图、频谱图、FFT 单边幅值谱、功率谱密度图、系统辨识结果图、线性度图、参数相关性图、算法对比图，以及硕士毕业论文和答辩 PPT 中的 MATLAB 绘图任务。用户要求新建、修改、统一或检查 MATLAB 图形格式时使用。
 ---
 
-# MATLAB 科研绘图规范
+# MATLAB 科研绘图规范 V2.5
 
 执行 MATLAB 绘图任务时，必须遵循本技能中的规范。详细参数见 [references/figure-standard.md](references/figure-standard.md) 和 [references/subplot-standard.md](references/subplot-standard.md)。通用绘图函数见 `assets/figure_standard.m`；论文上下排列多坐标系布局函数见 `assets/subplot_standard.m`；绘图完成后调用 `assets/compact_axes_layout.m` 紧凑调整坐标轴位置。
 
@@ -27,10 +27,13 @@ description: MATLAB 科研绘图规范。用于时域波形图、频谱图、FFT
 | 模式 | 典型用途 | 图片尺寸（宽×高，cm） | 字号（pt） | 曲线线宽（pt） |
 |---|---|---:|---:|---:|
 | 普通分析图 | 日常调试、数据检查 | 12×7.5 | 12 | 1.5 |
-| 论文单图 | 论文中一行一张图 | 12×7.5 | 12 | 1.5 |
+| 论文单图-长方形（模式 1） | 时域波形、PSD/ASD、FFT 等频谱 | 12×7.5 | 12 | 1.5 |
+| 论文单图-正方形（模式 5） | 线性度、参数相关性、散点拟合、实测与预测值对比 | 12×11.5 | 12 | 1.5 |
 | 论文双图 | 论文中一行两张并排图，每张图 | 7.5×5.5 | 12 | 1.2 |
 | PPT 单图 | 答辩或汇报中单张图 | 22×12 | 18 | 2 |
 | PPT 双图 | 答辩或汇报中并排两张图，每张图 | 14.5×10 | 18 | 2 |
+
+**论文单行单图选型（仅指单坐标系）：** 正方形和长方形均指坐标轴边框内部的实际物理绘图区，不是 Figure 外框。长方形采用横向布局，初始绘图区约 9.6×5.85 cm；正方形初始绘图区 9.6×9.6 cm，Figure 额外预留刻度、标签等空间。正方形必须保持物理宽高比 1:1，使用 `pbaspect(ax,[1 1 1])`，不得用 `axis equal` 代替（除非数据单位也要求等比例）。长方形宽大于高，最终比例可随文字边距调整。根据图形含义选择；**无法明确判断时，必须先询问用户选择正方形还是长方形，不得自行猜测或默认长方形。** 完成布局后检查实际比例与留白；必要时调整 Figure 尺寸而非缩小字号。
 
 ### 2. 论文上下排列的多坐标系格式
 
@@ -38,7 +41,7 @@ description: MATLAB 科研绘图规范。用于时域波形图、频谱图、FFT
 
 | 模式 | 坐标系数量 | 典型用途 | 图片尺寸（宽×高，cm） | 每个坐标系刻度/标签字号（pt） | 曲线线宽（pt） |
 |---|---:|---|---:|---:|---:|
-| PaperStack1 | 1 | 单通道波形、单个频谱 | 12×7.5 | 12 | 1.5 |
+| PaperStack1 | 1 | 单通道波形、单个频谱（长方形；正方形另选模式 5） | 12×7.5 | 12 | 1.5 |
 | PaperStack2 | 2 | Bode 图、幅频与相频响应 | 12×8.5 | 12 | 1.5 |
 | PaperStack3 | 3 | 三通道波形、三变量响应 | 12×10.5 | 12 | 1.5 |
 
@@ -82,7 +85,7 @@ description: MATLAB 科研绘图规范。用于时域波形图、频谱图、FFT
 
 ## 二、使用流程
 
-1. 判断用途和结构：普通分析、论文单图、论文双图、PPT 单图、PPT 双图，或论文上下排列 1/2/3 个坐标系。
+1. 判断用途和结构；论文单行单图进一步判断正方形或长方形，不能明确时先询问用户。
 2. 单坐标系图片优先调用 `assets/figure_standard.m`。
 3. 论文上下排列 1/2/3 个坐标系时，优先调用 `assets/subplot_standard.m`，例如 `[fig, ax] = subplot_standard(2)`。
 4. 按照图形含义在各坐标系中绘制数据；需要共用横坐标时使用 `linkaxes(ax, 'x')`，并明确设置相同的横坐标范围。
@@ -91,12 +94,14 @@ description: MATLAB 科研绘图规范。用于时域波形图、频谱图、FFT
 
 ## 三、默认模式
 
-- 论文单图：`figure_standard(1)`。
+- 论文单图-长方形：`figure_standard(1, '图窗名称')`。
+- 论文单图-正方形：`figure_standard(5, '图窗名称')`。
+- 完成绘图后调用 `compact_axes_layout(gca)`，自动遵循上述单图形状。
 - 论文双图：`figure_standard(2)`。
 - PPT 单图：`figure_standard(3)`。
 - PPT 双图：`figure_standard(4)`。
 - 未指定用途：`figure_standard(0)`，普通分析图字号 12 pt。
-- 论文上下排列 1/2/3 个坐标系：分别使用 `subplot_standard(1)`、`subplot_standard(2)`、`subplot_standard(3)`。
+- 论文上下排列 1/2/3 个坐标系：分别使用 `subplot_standard(1)`（长方形）、`subplot_standard(2)`、`subplot_standard(3)`；单坐标系正方形可使用 `subplot_standard(1, '图窗名称', 'square')`。
 
 ## 四、字体与文字
 
