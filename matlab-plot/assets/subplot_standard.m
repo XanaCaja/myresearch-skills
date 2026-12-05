@@ -1,7 +1,8 @@
 function [fig, ax] = subplot_standard(n, figName, shape)
 % 创建论文中上下排列的1、2或3个坐标系
 % n = 1：单坐标系，默认长方形12 cm × 7.5 cm
-% shape = 'square'：仅用于 n = 1，正方形坐标区，Figure 12 × 11.5 cm
+% shape = '5:4'：仅用于 n = 1，固定5:4坐标区，Figure 12 × 9.5 cm
+% 旧参数 'square' 兼容映射到5:4格式
 % shape = 'rectangle'：长方形坐标区
 % n = 2：上下两个坐标系，图片尺寸12 cm × 8.5 cm
 % n = 3：上下三个坐标系，图片尺寸12 cm × 10.5 cm
@@ -21,12 +22,12 @@ if nargin < 3 || isempty(shape)
     shape = 'rectangle';
 end
 if n == 1
-    if strcmpi(shape, 'square')
+    if strcmpi(shape, '5:4') || strcmpi(shape, 'square')
         fig = figure_standard(5, figName);
     elseif strcmpi(shape, 'rectangle')
         fig = figure_standard(1, figName);
     else
-        error('单坐标系形状必须为 square 或 rectangle。');
+        error('单坐标系形状必须为 5:4 或 rectangle。');
     end
     ax = axes('Parent', fig);
     return;
