@@ -1,4 +1,4 @@
-# MATLAB 论文上下排列多坐标系规范 V2.5
+# MATLAB 论文上下排列多坐标系规范 V2.7
 
 ## 1. 适用范围
 
@@ -21,7 +21,7 @@
 | PaperStack2 | 2 | 12 | 8.5 | 12 | 12 | 12 | 1.5 | 0.75 |
 | PaperStack3 | 3 | 12 | 10.5 | 12 | 12 | 12 | 1.5 | 0.75 |
 
-PaperStack1 为单坐标系长方形格式；单坐标系正方形为 12×11.5 cm，使用 `subplot_standard(1, '图窗名称', 'square')`，或 `figure_standard(5, '图窗名称')`。具体选型、实际绘图区比例和边距见 [figure-standard.md](figure-standard.md)。若形状不明确，必须先询问用户。
+PaperStack1 为单坐标系长方形格式；单坐标系 5:4 为 12×9.5 cm，使用 `subplot_standard(1, '图窗名称', '5:4')`，或 `figure_standard(5, '图窗名称')`。旧参数 `square` 仅为兼容别名，实际也使用 5:4。具体选型、实际绘图区比例和边距见 [figure-standard.md](figure-standard.md)。若形状不明确，必须先询问用户。
 
 三种模式统一使用 12 cm 图片宽度，以便在 Word 单栏中统一居中排版。坐标系数量增加时主要增加图片高度，不压缩图片宽度。
 
