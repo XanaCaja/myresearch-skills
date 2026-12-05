@@ -11,6 +11,16 @@ if n == 0
     return;
 end
 
+% 单图形状由创建图窗时的模式决定
+fig = ancestor(ax(1), 'figure');
+shape = '';
+if n == 1 && isappdata(fig, 'PaperAxesShape')
+    shape = getappdata(fig, 'PaperAxesShape');
+end
+if strcmp(shape, 'square')
+    pbaspect(ax(1), [1, 1, 1]);
+end
+
 % 更新刻度和文字尺寸
 drawnow;
 
@@ -35,6 +45,34 @@ plotHeight = 1 - bottomMargin - topMargin;
 
 if plotWidth <= 0 || plotHeight <= 0
     warning('坐标轴标签占用空间过大，无法自动紧凑布局。');
+    return;
+end
+
+% 单图按实际物理尺寸约束绘图区形状
+if ~isempty(shape)
+    oldUnits = fig.Units;
+    fig.Units = 'centimeters';
+    figSize = fig.Position(3:4);
+    fig.Units = oldUnits;
+    availableW = plotWidth * figSize(1);
+    availableH = plotHeight * figSize(2);
+    if strcmp(shape, 'square')
+        side = min(availableW, availableH);
+        w = side / figSize(1);
+        h = side / figSize(2);
+    else
+        % 保留横向长方形；有足够空间时不人为限制比例
+        w = plotWidth;
+        h = min(availableH, availableW / 1.05) / figSize(2);
+    end
+    ax(1).Position = [leftMargin + (plotWidth-w)/2, ...
+        bottomMargin + (plotHeight-h)/2, w, h];
+    if strcmp(shape, 'square')
+        pbaspect(ax(1), [1, 1, 1]);
+    else
+        pbaspect(ax(1), 'auto');
+    end
+    drawnow;
     return;
 end
 
