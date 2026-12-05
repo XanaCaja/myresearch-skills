@@ -1,6 +1,8 @@
-function [fig, ax] = subplot_standard(n, figName)
+function [fig, ax] = subplot_standard(n, figName, shape)
 % 创建论文中上下排列的1、2或3个坐标系
-% n = 1：单坐标系，图片尺寸12 cm × 7.5 cm
+% n = 1：单坐标系，默认长方形12 cm × 7.5 cm
+% shape = 'square'：仅用于 n = 1，正方形坐标区，Figure 12 × 11.5 cm
+% shape = 'rectangle'：长方形坐标区
 % n = 2：上下两个坐标系，图片尺寸12 cm × 8.5 cm
 % n = 3：上下三个坐标系，图片尺寸12 cm × 10.5 cm
 % 返回的ax按照从上到下的顺序排列
@@ -14,13 +16,27 @@ if nargin < 2 || isempty(figName)
     figName = '论文多坐标系图';
 end
 
+% 单坐标系复用统一图窗格式
+if nargin < 3 || isempty(shape)
+    shape = 'rectangle';
+end
+if n == 1
+    if strcmpi(shape, 'square')
+        fig = figure_standard(5, figName);
+    elseif strcmpi(shape, 'rectangle')
+        fig = figure_standard(1, figName);
+    else
+        error('单坐标系形状必须为 square 或 rectangle。');
+    end
+    ax = axes('Parent', fig);
+    return;
+end
+if ~strcmpi(shape, 'rectangle')
+    error('形状参数仅用于单坐标系。');
+end
+
 % 根据坐标系数量设置图窗尺寸和坐标轴位置
 switch n
-    case 1
-        W = 12;
-        H = 7.5;
-        pos = [0.12, 0.13, 0.84, 0.82];
-
     case 2
         W = 12;
         H = 8.5;
