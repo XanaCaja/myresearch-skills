@@ -1,10 +1,11 @@
 function fig = figure_standard(mode, figName)
 % 统一科研绘图格式
 % mode = 0：普通分析图
-% mode = 1：论文单图
+% mode = 1：论文单图-长方形
 % mode = 2：论文双图
 % mode = 3：PPT单图
 % mode = 4：PPT双图
+% mode = 5：论文单图-正方形（实际绘图区宽高相等）
 %
 % 本函数只创建并显示图窗，不自动保存图片或写入文件。
 
@@ -57,8 +58,16 @@ switch mode
         LW = 2;
         AW = 1;
 
+    case 5
+        W = 12;
+        H = 11.5;
+        FS = 12;
+        LS = 12;
+        LW = 1.5;
+        AW = 0.75;
+
     otherwise
-        error('绘图模式必须为0至4。');
+        error('绘图模式必须为0至5。');
 end
 
 % 创建白色背景图窗，尺寸单位为厘米
@@ -66,10 +75,20 @@ fig = figure('Units', 'centimeters', ...
     'Position', [5, 5, W, H], ...
     'Color', 'w', 'Name', figName, 'NumberTitle', 'off');
 
+% 论文单图的初始位置与形状标记，供最终紧凑布局读取
+pos = [0.12, 0.13, 0.84, 0.82];
+if mode == 1
+    pos = [0.16, 0.16, 0.80, 0.78];
+    setappdata(fig, 'PaperAxesShape', 'rectangle');
+elseif mode == 5
+    pos = [0.16, 0.12, 0.80, 9.6/11.5];
+    setappdata(fig, 'PaperAxesShape', 'square');
+end
+
 % 设置坐标轴默认格式
 set(fig, ...
     'DefaultAxesColor', 'w', ...
-    'DefaultAxesPosition', [0.12, 0.13, 0.84, 0.82], ...
+    'DefaultAxesPosition', pos, ...
     'DefaultAxesLabelFontSizeMultiplier', 1, ...
     'DefaultAxesXMinorGrid', 'off', ...
     'DefaultAxesYMinorGrid', 'off', ...
@@ -88,6 +107,10 @@ set(fig, ...
         126, 47, 142; ...
         119, 172, 48; ...
         0, 0, 0] / 255);
+
+if mode == 5
+    set(fig, 'DefaultAxesPlotBoxAspectRatio', [1, 1, 1]);
+end
 
 % 设置曲线默认线宽
 set(fig, 'DefaultLineLineWidth', LW);
